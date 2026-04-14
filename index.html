@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontaktformular</title>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="page-content">
+
+    <div class="logo-container">
+    <img class="center" src="na-logo.png" width="150" height="150" alt="Beispielbild">
+  </div>
+
+    <h1 class="center">Kontaktformular</h1>
+
+    <p class="center">
+    Trage hier bitte deine Kontaktdaten ein. Wir verarbeiten deine Anfrage über unser CRM.
+  </p>
+
+    <div class="form-wrapper">
+    <form id="contactForm">
+
+            <div class="form-row">
+        <label for="name">Name*</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+
+          <div class="form-row">
+        <label for="email">E-Mail*</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+  
+      <div class="form-row">
+        <label for="zielgruppe">Zielgruppe*</label>
+        <input type="text" id="zielgruppe" name="zielgruppe" required>
+      </div>
+
+  
+      <div class="form-row">
+        <button type="submit">Absenden</button>
+      </div>
+
+    </form>
+
+    <div id="successMessage" style="display:none; color:green; margin-top:10px;">
+      Kontakt erfolgreich erstellt!
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const formData = {
+    name: document.getElementById('name').value,
+    emailAddress: document.getElementById('email').value,
+    zielgruppe: document.getElementById('zielgruppe').value,
+    teamId: "67d0a7b2dcaef9917" 
+  };
+
+  fetch('https://espo.narcotics-anonymous.de/api/v1/Contacts', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer 4e98cfbfb667df1749e8377fe78d8ca3'
+    },
+    body: JSON.stringify(formData)
+  })
+  .then(response => {
+    if (!response.ok) throw new Error('Server antwortete mit ' + response.status);
+    return response.json();
+  })
+  .then(data => {
+    // Formular leeren
+    document.getElementById('contactForm').reset();
+    // Erfolgsmeldung anzeigen
+    document.getElementById('successMessage').style.display = 'block';
+  })
+  .catch(error => {
+    console.error('Fehler:', error);
+    alert('Fehler beim Erstellen des Kontakts.');
+  });
+});
+</script>
+
+</body>
+</html>
